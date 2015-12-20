@@ -7,7 +7,7 @@ We would need 4 servers in total: 1 load balancer, 2 liferay servers and 1 datab
 
 **1 Database server** - 2 network interfaces, each connected to liferay servers.
 
-**2 Liferay servers** - Should have 2 network interfaces, 1 which connect them to load balancer and other which connect them to each other. 
+**2 Liferay servers** - Liferay 6.3. Should have 2 network interfaces, 1 which connect them to load balancer and other which connect them to each other. 
 
 For this guide, we assume following:
 * Load Balancer - Apache Server - ip address 192.168.1.19
