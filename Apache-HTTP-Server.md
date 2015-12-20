@@ -43,3 +43,8 @@ At the bottom of file /etc/httpd/conf/httpd.conf add following:
 *  ajp://192.168.1.21:8010 - the liferay server localhost which will be invoked on incoming request by Load Balancer.
 *  route=tomcatB - entry to be made in liferay server configuration(we will do it later)
 *  loadfactor=1 specifies that incoming traffic will be distributed equally on both the servers
+
+**Starting Apache Server**
+
+`service httpd restart`
+
