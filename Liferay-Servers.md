@@ -91,3 +91,13 @@ grant all privileges on liferay.* to 'liferay'@'192.168.1.22' identified by 'lif
 Check that user from Server2 mysql prompt(liferay server) can connect to Database server
 
 mysql -u liferay -p -h 192.168.1.20
+
+## MySQL backup
+
+Take sql dump of existing mysql database from old server.
+>
+mysqldump -u suite -p suite > backup.sql
+
+In Database server import the suite database
+>
+mysql -u suite -p suite < backup.sql
