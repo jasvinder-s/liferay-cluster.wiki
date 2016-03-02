@@ -77,4 +77,29 @@ After this update Apache SSL Configuration file (/etc/httpd/conf.d/ssl.conf). Ch
 
 > SSLCertificateKeyFile /etc/pki/tls/private/ca.key
 
+###  CA certificate on load balancer
+This assumes that certificate was already installed on tomcat and now we want to install the same certificate on Apache load balancer. Certificate in apache is required in PEM format.
+
+1. Convert to pkcs2 file
+
+`/usr/java/jre1.6.0_45/bin/keytool -importkeystore -srckeystore tomcat.keystore -srcstoretype jks -destkeystore apache.p12 -deststoretype pkcs12 -srcalias tomcat -destkeypass PASSWORD_HERE`
+
+2. From .p12 file extract .pem certificate
+
+`openssl pkcs12 -in apache.p12 -clcerts -nokeys -out apache.pem`
+
+3. Extract private key
+
+`openssl pkcs12 -in apache.p12 -nocerts -nodes -out apachekey.pem`
+
+4. Get the intermediate CA Certificatefile from SSL Certificate provider.
+
+At the end we should have 3 files: apache.pem, apache key.pem and root_bundle.crt file(provided by SSL Certificate provider). Store it to some location and edit /etc/httpd/conf.d/ssl.conf to refer to these files:
+
+`SSLCertificateFile /etc/pki/tls/private/apache_20151027/apache.pem`
+
+`SSLCertificateKeyFile /etc/pki/tls/private/apache_20151027/apachekey.pem`
+
+`SSLCACertificateFile /etc/pki/tls/certs/GT_RapidSSL_SHA-2_under_SHA-1_root_bundle.crt`
+
 
